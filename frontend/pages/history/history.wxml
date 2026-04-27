@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{historyList.length === 0 && !isLoading}}">
+    <text class="empty-icon">📝</text>
+    <text class="empty-text">暂无历史记录</text>
+    <text class="empty-tip">去首页开始录制语音吧</text>
+  </view>
+
+  <!-- 历史记录列表 -->
+  <view class="history-list" wx:if="{{historyList.length > 0}}">
+    <view class="history-item card" wx:for="{{historyList}}" wx:key="id" bindtap="viewDetail" data-id="{{item.id}}">
+      <view class="item-header">
+        <view class="item-status {{item.status}}">
+          <text wx:if="{{item.status === 'success'}}">✓ 已完成</text>
+          <text wx:if="{{item.status === 'failed'}}">✗ 失败</text>
+        </view>
+        <text class="item-time">{{item.createTime}}</text>
+      </view>
+      <view class="item-content">
+        <text class="item-text">{{item.text}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{hasMore}}">
+    <view class="loading" wx:if="{{isLoading}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!isLoading && !hasMore}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+
+  <!-- 详情弹窗 -->
+  <view class="detail-modal" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">识别详情</text>
+        <view class="modal-close" bindtap="closeDetail">✕</view>
+      </view>
+      <view class="modal-body">
+        <view class="detail-row">
+          <text class="detail-label">状态</text>
+          <view class="item-status {{currentRecord.status}}">
+            <text wx:if="{{currentRecord.status === 'success'}}">✓ 已完成</text>
+            <text wx:if="{{currentRecord.status === 'failed'}}">✗ 失败</text>
+          </view>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">时间</text>
+          <text class="detail-value">{{currentRecord.createTime}}</text>
+        </view>
+        <view class="detail-row detail-text-row">
+          <text class="detail-label">识别结果</text>
+          <text class="detail-text">{{currentRecord.text}}</text>
+        </view>
+      </view>
+      <view class="modal-footer">
+        <view class="modal-btn copy-btn" bindtap="copyDetailText">复制文本</view>
+      </view>
+    </view>
+  </view>
+</view>

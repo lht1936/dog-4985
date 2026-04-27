@@ -1,0 +1,73 @@
+<view class="container">
+  <!-- 今日使用次数 -->
+  <view class="card">
+    <view class="usage-header">
+      <text class="usage-title">今日使用次数</text>
+      <text class="usage-count">{{usageInfo.remainingCount}} / {{usageInfo.freeTotalCount}}</text>
+    </view>
+    <view class="usage-progress">
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{(usageInfo.freeUsedCount + usageInfo.adUnlockedCount) / usageInfo.freeTotalCount * 100}}%"></view>
+      </view>
+    </view>
+    <view class="usage-tip" wx:if="{{!usageInfo.canUse}}">
+      <text>今日免费次数已用完，点击下方按钮观看广告获取更多机会</text>
+    </view>
+  </view>
+
+  <!-- 录音区域 -->
+  <view class="card">
+    <view class="record-section">
+      <view class="record-button {{isRecording ? 'recording' : ''}}" bindtap="toggleRecord">
+        <text class="record-icon">{{isRecording ? '●' : '🎤'}}</text>
+      </view>
+      <view class="record-text">
+        <text wx:if="{{!isRecording && !isUploading}}">点击开始录音</text>
+        <text wx:if="{{isRecording}}">录音中... {{recordDuration}}s</text>
+        <text wx:if="{{isUploading}}">正在识别中...</text>
+      </view>
+    </view>
+    
+    <view class="audio-tip">
+      <text>提示：请确保环境安静，说话清晰，录音时间建议10-60秒</text>
+    </view>
+  </view>
+
+  <!-- 识别结果 -->
+  <view class="card" wx:if="{{recognizedText}}">
+    <view class="result-header">
+      <text class="result-title">识别结果</text>
+      <text class="result-status {{resultStatus}}">{{resultStatusText}}</text>
+    </view>
+    <view class="result-content">
+      <text>{{recognizedText}}</text>
+    </view>
+    <view class="result-actions">
+      <view class="action-btn" bindtap="copyResult">
+        <text>复制文本</text>
+      </view>
+      <view class="action-btn" bindtap="reRecord">
+        <text>重新识别</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 广告解锁区域 -->
+  <view class="card" wx:if="{{!usageInfo.canUse}}">
+    <view class="ad-section">
+      <text class="ad-title">获取更多识别次数</text>
+      
+      <!-- 广告位占位符 -->
+      <view class="ad-placeholder" wx:if="{{!adConfig.imageUrl}}" bindtap="watchAd">
+        <text>{{adConfig.placeholderText || '广告位'}}</text>
+      </view>
+      
+      <!-- 实际广告图片 -->
+      <view class="ad-image" wx:if="{{adConfig.imageUrl}}" bindtap="watchAd">
+        <image src="{{adConfig.imageUrl}}" mode="aspectFill"></image>
+      </view>
+      
+      <text class="ad-tip">点击观看广告获取额外识别次数</text>
+    </view>
+  </view>
+</view>

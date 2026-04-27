@@ -1,0 +1,106 @@
+/* 全局样式 */
+page {
+  background-color: #f5f5f5;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.container {
+  padding: 20rpx;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #4A90D9;
+  color: #fff;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 30rpx;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary:active {
+  background-color: #3A7BC8;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  color: #4A90D9;
+  border-radius: 50rpx;
+  padding: 20rpx 40rpx;
+  font-size: 30rpx;
+  text-align: center;
+  border: 2rpx solid #4A90D9;
+}
+
+.btn-secondary:active {
+  background-color: #f5f5f5;
+}
+
+/* 文本样式 */
+.text-primary {
+  color: #4A90D9;
+}
+
+.text-secondary {
+  color: #999;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* 间距样式 */
+.mt-10 {
+  margin-top: 20rpx;
+}
+
+.mt-20 {
+  margin-top: 40rpx;
+}
+
+.mb-10 {
+  margin-bottom: 20rpx;
+}
+
+.mb-20 {
+  margin-bottom: 40rpx;
+}
+
+.p-10 {
+  padding: 20rpx;
+}
+
+.p-20 {
+  padding: 40rpx;
+}
+
+/* 广告占位符样式 */
+.ad-placeholder {
+  background-color: #f0f0f0;
+  border: 2rpx dashed #ccc;
+  border-radius: 16rpx;
+  padding: 60rpx 20rpx;
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 加载样式 */
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40rpx;
+}

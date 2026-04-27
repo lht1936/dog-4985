@@ -1,0 +1,10 @@
+com/voicerecognition/dto/Result.class
+com/voicerecognition/repository/RecognitionRecordRepository.class
+com/voicerecognition/entity/RecognitionRecord.class
+com/voicerecognition/service/AudioStorageService.class
+com/voicerecognition/entity/DailyUsage.class
+com/voicerecognition/service/RecognitionService.class
+com/voicerecognition/dto/AdConfig.class
+com/voicerecognition/repository/UserRepository.class
+com/voicerecognition/entity/User.class
+com/voicerecognition/controller/AdController.class

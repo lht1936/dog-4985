@@ -1,0 +1,80 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-section card">
+    <view class="user-info">
+      <image class="user-avatar" src="{{userInfo.avatarUrl || '/images/default-avatar.png'}}" mode="aspectFill"></image>
+      <view class="user-detail">
+        <text class="user-name">{{userInfo.nickname || '微信用户'}}</text>
+        <text class="user-tip">点击登录获取更多功能</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日使用统计 -->
+  <view class="stats-section card">
+    <view class="stats-header">
+      <text class="stats-title">今日使用</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{usageInfo.freeUsedCount}}</text>
+        <text class="stat-label">已使用</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{usageInfo.freeTotalCount}}</text>
+        <text class="stat-label">免费次数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{usageInfo.adUnlockedCount}}</text>
+        <text class="stat-label">广告解锁</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{usageInfo.remainingCount}}</text>
+        <text class="stat-label">剩余次数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="menu-section card">
+    <view class="menu-item" bindtap="goToHistory">
+      <view class="menu-left">
+        <text class="menu-icon">📜</text>
+        <text class="menu-text">我的历史</text>
+      </view>
+      <text class="menu-arrow">›</text>
+    </view>
+    
+    <view class="menu-item" bindtap="getMoreChance" wx:if="{{!usageInfo.canUse}}">
+      <view class="menu-left">
+        <text class="menu-icon">🎁</text>
+        <text class="menu-text">获取更多次数</text>
+      </view>
+      <view class="menu-right">
+        <text class="menu-badge">推荐</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 广告配置区域 -->
+  <view class="ad-section card" wx:if="{{!usageInfo.canUse}}">
+    <view class="ad-header">
+      <text class="ad-title">广告位</text>
+    </view>
+    <view class="ad-placeholder" wx:if="{{!adConfig.imageUrl}}" bindtap="watchAd">
+      <text>{{adConfig.placeholderText || '广告位占位符'}}</text>
+    </view>
+    <view class="ad-image" wx:if="{{adConfig.imageUrl}}" bindtap="watchAd">
+      <image src="{{adConfig.imageUrl}}" mode="aspectFill"></image>
+    </view>
+    <text class="ad-tip">点击观看广告获取额外识别次数</text>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-section">
+    <view class="logout-btn" wx:if="{{userInfo}}" bindtap="logout">
+      <text>退出登录</text>
+    </view>
+  </view>
+</view>
