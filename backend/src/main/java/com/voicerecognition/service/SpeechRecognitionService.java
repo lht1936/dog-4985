@@ -1,8 +1,8 @@
 package com.voicerecognition.service;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
 import com.baidu.aip.speech.AipSpeech;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -49,18 +49,18 @@ public class SpeechRecognitionService {
         try {
             JSONObject response = client.asr(audioPath.toString(), format, rate, null);
             
-            if (response.containsKey("result")) {
+            if (response.has("result")) {
                 JSONArray result = response.getJSONArray("result");
-                if (result != null && !result.isEmpty()) {
+                if (result != null && result.length() > 0) {
                     StringBuilder sb = new StringBuilder();
-                    for (int i = 0; i < result.size(); i++) {
+                    for (int i = 0; i < result.length(); i++) {
                         sb.append(result.getString(i));
                     }
                     return sb.toString();
                 }
             }
             
-            String errMsg = response.getString("err_msg");
+            String errMsg = response.optString("err_msg", "未知错误");
             logger.error("Speech recognition failed: {}", errMsg);
             throw new RuntimeException("语音识别失败: " + errMsg);
             
